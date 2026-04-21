@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Note</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        textarea { width: 100%; height: 150px; margin-top: 10px; padding: 10px; }
+        input[type="text"] { width: 100%; padding: 10px; margin-bottom: 10px; }
+        .btn { background: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Note</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <input type="text" name="title" value="{{ note.title }}" placeholder="Title">
+        
+        <textarea name="content" placeholder="Write your note here...">{{ note.content }}</textarea>
+        
+        <br><br>
+        <button type="submit" class="btn">Update Note</button>
+        <a href="{% url 'home' %}">Cancel</a>
+    </form>
+</div>
+
+</body>
+</html>

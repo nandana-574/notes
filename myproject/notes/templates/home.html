@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my notes app</title>
+</head>
+<body>
+    <h1>my notes app</h1>
+    <div style="margin-bottom:30px;background-color: #f9f9f9;padding:20px;border-radius:10px;">
+        <form method="POST">
+            {% csrf_token%}
+            <input type="text" name="title"
+        placeholder="Add Title" required style="width:100%;padding:10px;margin-bottom:10px;border-radius:5px;border:1px solid #ccc;"><br>
+            <textarea name="content"
+        placeholder="content" required style="width:100%;padding: 12px; margin-bottom:10px;border-radius:15px;border:1.5px solid #ccc;height:100px;box-sizing:border-box;"></textarea><br>
+
+            <button type="submit"style="background-color:#f9f9f9;color: #000;padding: 10px;border-radius:5px;cursor: pointer;display: block;width:15px 0;font:bold;margin-top:20px auto;">Save Note</button>
+        </form>
+    </div>
+    <ul>
+    {% for note in notes %}
+    <li>
+    <div style="border:1px solid #ccc; padding: 15px;border-radius: 8px;width:300px;background-color: aliceblue;box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom:10px;">
+        <h3>{{note.title}}</h3>
+        <p>{{note.content}}</p>
+        <a href="{% url 'edit_note' note.id %}"style="color:#000;text-decoration:none;font:bold;">Edit</a>
+        <a href="{% url 'delete_note' note.id %}"style="color:red;text-decoration:none;padding:20px;">Delete</a>
+    </div>
+    </li>
+    {% empty %}
+    <p>No notes found</p>
+    {%endfor %}
+    </ul>
+    
+</body>
+</html>
